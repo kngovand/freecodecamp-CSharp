@@ -48,7 +48,7 @@ Console.WriteLine("Hello, World!");
 #endregion
 
 #region Conditional Operators
-    // Ex1
+    // Exercise 1
     // Use the Random class to generate a value.
     // Consider the range of numbers that is required.
     // Based on the value generated, use the conditional operator to display either heads or tails.
@@ -60,7 +60,7 @@ Console.WriteLine("Hello, World!");
     int number = coin.Next(0,2);
     Console.WriteLine($"Number rolled: {(number == 0 ? "Heads" : "Tails")}");
 
-    //Ex2
+    // Exercise 2
     // If the user is an Admin with a level greater than 55, output the message:
     // Welcome, Super Admin user.
     // If the user is an Admin with a level less than or equal to 55, output the message:
@@ -90,11 +90,83 @@ Console.WriteLine("Hello, World!");
     else if (!permission.Contains("Admin") || !permission.Contains("Maanger"))
         System.Console.WriteLine("You do not have sufficient privileges.");      
 
-
-
-
-
 #endregion
 
+#region Variable Scope and Logic
+    int[] numbers = { 4, 8, 15, 16, 23, 42 };
+    int total = 0;
+    bool found = false;
 
+    foreach (int number in numbers)
+    {
+        total += number;
+        if (number == 42)
+            found = true;
+    }
+
+    if (found)
+        Console.WriteLine("Set contains 42");
+
+    Console.WriteLine($"Total: {total}");
+#endregion
+
+#region Switch Case
+    // SKU = Stock Keeping Unit. 
+    // SKU value format: <product #>-<2-letter color code>-<size code>
+    string sku = "01-MN-L";
+
+    string[] product = sku.Split('-');
+
+    string type = "";
+    string color = "";
+    string size = "";
+
+    switch (product[0]) 
+    {
+        case "01":
+            type = "Sweat shirt";
+            break;
+        case "02":
+            type = "T shirt";
+            break;
+        case "03":
+            type = "Sweat pants";
+            break;
+        default:
+            type = "Other";
+            break;
+    }
+
+    switch (product[1]) 
+    {
+        case "BL":
+            color = "Black";
+            break;
+        case "MN":
+            color = "Marroon";
+            break;
+        default:
+            color = "White";
+            break;    
+    }
+
+    switch (product[2])
+    {
+        case "S":
+            size = "Small";
+            break;
+        case "M":
+            size = "Medium";
+            break;
+        case "L":
+            size = "Large";
+            break;
+        default:
+            size = "One size fits all";
+            break; 
+    }
+
+    Console.WriteLine($"Product: {size} {color} {type}");
+
+#endregion
 
