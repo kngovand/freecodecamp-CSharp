@@ -188,3 +188,49 @@ for (int i = 1; i <= 100; i++)
         System.Console.WriteLine($"{i} Buzz");        
 }
 #endregion
+
+#region Dungeons & Dragons
+
+// You must use either the do-while statement or the while statement as an outer game loop.
+// The hero and the monster start with 10 health points.
+// All attacks are a value between 1 and 10.
+// The hero attacks first.
+// Print the amount of health the monster lost and their remaining health.
+// If the monster's health is greater than 0, it can attack the hero.
+// Print the amount of health the hero lost and their remaining health.
+// Continue this sequence of attacking until either the monster's health or hero's health is zero or less.
+// Print the winner.
+
+    Random dice2 = new();
+
+    int hero = 10, monster = 10;
+    int dmgPts = 0;
+
+    bool heroTurn = true;
+
+    do
+    {
+        dmgPts = dice2.Next(0,11);
+
+        if (heroTurn == true) 
+        {
+            monster = monster - dmgPts;
+            System.Console.WriteLine($"Hero hits monster for {dmgPts} points. Hero: {hero} | Monster: {monster}");
+            heroTurn = false;
+        }
+
+        else 
+        {
+            hero = hero - dmgPts;
+            System.Console.WriteLine($"Monster hits hero for {dmgPts} points. Hero: {hero} | Monster: {monster}");
+            heroTurn = true;
+        }
+        
+    } while ((hero > 0) && (monster > 0));
+
+    if (hero == 0)
+        System.Console.WriteLine("Monster wins.");
+    else
+        System.Console.WriteLine("Hero wins.");
+
+#endregion
