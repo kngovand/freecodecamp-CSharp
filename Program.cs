@@ -189,8 +189,8 @@ for (int i = 1; i <= 100; i++)
 }
 #endregion
 
-#region Dungeons & Dragons
 
+#region Dungeons & Dragons
 // You must use either the do-while statement or the while statement as an outer game loop.
 // The hero and the monster start with 10 health points.
 // All attacks are a value between 1 and 10.
@@ -233,4 +233,35 @@ for (int i = 1; i <= 100; i++)
     else
         System.Console.WriteLine("Hero wins.");
 
+#endregion
+
+#region Validate Input
+
+    int numericValue = 0;
+    bool validNumber = false;
+
+    string readResult;
+    bool validEntry = false;
+    
+    Console.WriteLine("Enter a valid integer between 5 and 10:");
+    do
+    {
+        readResult = Console.ReadLine();
+        validNumber = int.TryParse(readResult, out numericValue);
+
+        if (readResult != null && validNumber != false)
+        {
+            if (numericValue >= 5 && numericValue <= 10)
+            {
+                validEntry = true;
+                Console.WriteLine($"Good job, your number is: {numericValue}.");
+
+            }
+            else
+            {
+                Console.WriteLine("Your input is invalid, please try again.");
+            }
+        }
+    } while (validEntry == false);
+    
 #endregion
