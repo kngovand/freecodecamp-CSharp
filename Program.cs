@@ -236,13 +236,24 @@ for (int i = 1; i <= 100; i++)
 #endregion
 
 #region Validate Input
+// Your solution must include either a do-while or while iteration.
+
+// Before the iteration block:
+// Your solution must use a Console.WriteLine() statement to prompt the user for an integer value between 5 and 10.
+
+// Inside the iteration block:
+// Your solution must use a Console.ReadLine() statement to obtain input from the user.
+// Your solution must ensure that the input is a valid representation of an integer.
+// If the integer value isn't between 5 and 10, your code must use a Console.WriteLine() statement to prompt the user for an integer value between 5 and 10.
+// Your solution must ensure that the integer value is between 5 and 10 before exiting the iteration.
+// Below (after) the iteration code block: your solution must use a Console.WriteLine() statement to inform the user that their input value has been accepted.
 
     int numericValue = 0;
     bool validNumber = false;
 
     string readResult;
     bool validEntry = false;
-    
+
     Console.WriteLine("Enter a valid integer between 5 and 10:");
     do
     {
@@ -263,5 +274,55 @@ for (int i = 1; i <= 100; i++)
             }
         }
     } while (validEntry == false);
+    
+#endregion
+
+#region Validate String
+// Your solution must include either a do-while or while iteration.
+
+// Before the iteration block: your solution must use a Console.WriteLine() statement to prompt the user for one of three role names: Administrator, Manager, or User.
+
+// Inside the iteration block:
+// Your solution must use a Console.ReadLine() statement to obtain input from the user.
+// Your solution must ensure that the value entered matches one of the three role options.
+// Your solution should use the Trim() method on the input value to ignore leading and trailing space characters.
+// Your solution should use the ToLower() method on the input value to ignore case.
+// If the value entered isn't a match for one of the role options, your code must use a Console.WriteLine() statement to prompt the user for a valid entry.
+// Below (after) the iteration code block: Your solution must use a Console.WriteLine() statement to inform the user that their input value has been accepted.
+    
+    string? userInput;
+    bool validInput = false;
+
+    System.Console.WriteLine("Enter role: Administrator, Manager, or User...");
+
+    do 
+    {
+        userInput = Console.ReadLine();
+        
+        if (userInput != null) 
+        {
+            userInput = userInput.Trim();
+
+            if (userInput.ToLower() == "administrator") 
+            {
+                System.Console.WriteLine("You chose Administrator.");
+                validInput = true;
+            }
+            else if (userInput.ToLower() == "manager") 
+            {
+                System.Console.WriteLine("You chose Manager.");
+                validInput = true;
+            }
+            else if (userInput.ToLower() == "user") 
+            {
+                System.Console.WriteLine("You chose User.");
+                validInput = true;
+            }
+            else 
+            {
+                System.Console.WriteLine("Try again...");
+            }          
+        }
+    } while (validInput == false);
     
 #endregion
