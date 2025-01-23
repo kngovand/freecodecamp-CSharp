@@ -57,8 +57,8 @@ Console.WriteLine("Hello, World!");
     // You should be able to accomplish the desired result in three lines of code.
 
     Random coin = new Random();
-    int number = coin.Next(0,2);
-    Console.WriteLine($"Number rolled: {(number == 0 ? "Heads" : "Tails")}");
+    int number2 = coin.Next(0,2);
+    Console.WriteLine($"Number rolled: {(number2 == 0 ? "Heads" : "Tails")}");
 
     // Exercise 2
     // If the user is an Admin with a level greater than 55, output the message:
@@ -97,7 +97,7 @@ Console.WriteLine("Hello, World!");
     int total = 0;
     bool found = false;
 
-    foreach (int number in numbers)
+    foreach (var number in numbers)
     {
         total += number;
         if (number == 42)
@@ -298,7 +298,7 @@ for (int i = 1; i <= 100; i++)
     do 
     {
         userInput = Console.ReadLine();
-        
+
         if (userInput != null) 
         {
             userInput = userInput.Trim();
@@ -324,5 +324,29 @@ for (int i = 1; i <= 100; i++)
             }          
         }
     } while (validInput == false);
+    
+#endregion
+
+#region Array Contents
+// Your solution must declare an integer variable named periodLocation that can be used to hold the location of the period character within a string.
+
+// Your solution must include an outer foreach or for loop that can be used to process each string element in the array. The string variable that you'll process inside the loops should be named myString.
+// In the outer loop, your solution must use the IndexOf() method of the String class to get the location of the first period character in the myString variable. The method call should be similar to: myString.IndexOf("."). If there's no period character in the string, a value of -1 will be returned.
+
+// Your solution must include an inner do-while or while loop that can be used to process the myString variable.
+
+// In the inner loop, your solution must extract and display (write to the console) each sentence that is contained in each of the strings that are processed.
+// In the inner loop, your solution must not display the period character.
+// In the inner loop, your solution must use the Remove(), Substring(), and TrimStart() methods to process the string information.
+
+    string[] myStrings = new string[2] { "I like pizza. I like roast chicken. I like salad", "I like all three of the menu choices" };
+
+    foreach (var item in myStrings)
+    {
+        item.Substring(0);
+    
+        
+    }
+
     
 #endregion
