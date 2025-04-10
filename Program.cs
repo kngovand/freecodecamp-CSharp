@@ -340,12 +340,10 @@ for (int i = 1; i <= 100; i++)
 // In the inner loop, your solution must use the Remove(), Substring(), and TrimStart() methods to process the string information.
 
     string[] myStrings = new string[2] { "I like pizza. I like roast chicken. I like salad", "I like all three of the menu choices" };
-
+    
     foreach (var item in myStrings)
     {
         item.Substring(0);
-    
-        
     }
 
     
