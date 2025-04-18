@@ -1,0 +1,376 @@
+using System;
+using System.IO;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+
+public class ConsoleExercises
+{
+    public void RandomUsage()
+    {
+        Random dice = new();
+        int num = dice.Next(1, 7);
+        Console.WriteLine("Random num is " + num);
+
+        //Code challenge
+        int firstValue = 500;
+        int secondValue = 600;
+        int largerValue = (firstValue > secondValue) ? firstValue : secondValue;
+        largerValue = Math.Max(firstValue, secondValue);
+
+        Console.WriteLine(largerValue);
+    }
+    public void IfElseStatements()
+    {
+        Random random = new Random();
+        int daysUntilExpiration = random.Next(12);
+        int discountPercentage = 0;
+
+        if (daysUntilExpiration == 0)
+        {
+            System.Console.WriteLine("Your subscription has expired.");
+        }
+
+        else if (daysUntilExpiration == 1)
+        {
+            System.Console.WriteLine("Your subscription expires within a day! Renew now and save 20%!");
+            discountPercentage = 20;
+        }
+
+        else if (daysUntilExpiration <= 5)
+        {
+            System.Console.WriteLine($"Your subscription expires in {daysUntilExpiration} days. Renew now and save 10%!");
+            discountPercentage = 10;
+        }
+
+        else if (daysUntilExpiration <= 10)
+        {
+            System.Console.WriteLine("Your subscription will expire soon. Renew now!");
+        }
+
+        if (discountPercentage > 0)
+        {
+            Console.WriteLine($"Renew now and save {discountPercentage}%.");
+        }
+    }
+    public void Arrays()
+    {
+        string[] fradulentOrderIds = { "B123", "C234", "A345", "C15", "B177", "G3003", "C235", "B179" };
+
+        foreach (var item in fradulentOrderIds)
+        {
+            if (item.StartsWith("B"))
+            {
+                System.Console.WriteLine(item);
+            }
+        }
+    }
+
+    public void ConditionalOperators()
+    {
+        // Exercise 1
+        // Use the Random class to generate a value.
+        // Consider the range of numbers that is required.
+        // Based on the value generated, use the conditional operator to display either heads or tails.
+        // There should be a 50% chance that the result is either heads or tails.
+        // Your code should be easy to read, but with as few lines as possible.
+        // You should be able to accomplish the desired result in three lines of code.
+
+        Random coin = new Random();
+        int number2 = coin.Next(0, 2);
+        Console.WriteLine($"Number rolled: {(number2 == 0 ? "Heads" : "Tails")}");
+
+        // Exercise 2
+        // If the user is an Admin with a level greater than 55, output the message:
+        // Welcome, Super Admin user.
+        // If the user is an Admin with a level less than or equal to 55, output the message:
+        // Welcome, Admin user.
+        // If the user is a Manager with a level 20 or greater, output the message:
+        // Contact an Admin for access.
+        // If the user is a Manager with a level less than 20, output the message:
+        // You do not have sufficient privileges.
+        // If the user is not an Admin or a Manager, output the message:
+        // You do not have sufficient privileges.
+
+        string permission = "Admin|Manager";
+        int level = 55;
+
+        if (permission.Contains("Admin") && level < 55)
+            System.Console.WriteLine("Welcome, Super Admin user.");
+
+        else if (permission.Contains("Admin") && level >= 55)
+            System.Console.WriteLine("Welcome, Admin user.");
+
+        else if (permission.Contains("Manager") && level >= 20)
+            System.Console.WriteLine("Contact an Admin for access.");
+
+        else if (permission.Contains("Admin") && level < 20)
+            System.Console.WriteLine("You do not have sufficient privileges.");
+
+        else if (!permission.Contains("Admin") || !permission.Contains("Maanger"))
+            System.Console.WriteLine("You do not have sufficient privileges.");
+    }
+
+    public void VariableScopeNLogic()
+    {
+        int[] numbers = { 4, 8, 15, 16, 23, 42 };
+        int total = 0;
+        bool found = false;
+
+        foreach (var number in numbers)
+        {
+            total += number;
+            if (number == 42)
+                found = true;
+        }
+
+        if (found)
+            Console.WriteLine("Set contains 42");
+
+        Console.WriteLine($"Total: {total}");
+    }
+
+    public void SwitchCase()
+    {
+        // SKU = Stock Keeping Unit. 
+        // SKU value format: <product #>-<2-letter color code>-<size code>
+        string sku = "01-MN-L";
+
+        string[] product = sku.Split('-');
+
+        string type = "";
+        string color = "";
+        string size = "";
+
+        switch (product[0])
+        {
+            case "01":
+                type = "Sweat shirt";
+                break;
+            case "02":
+                type = "T shirt";
+                break;
+            case "03":
+                type = "Sweat pants";
+                break;
+            default:
+                type = "Other";
+                break;
+        }
+
+        switch (product[1])
+        {
+            case "BL":
+                color = "Black";
+                break;
+            case "MN":
+                color = "Marroon";
+                break;
+            default:
+                color = "White";
+                break;
+        }
+
+        switch (product[2])
+        {
+            case "S":
+                size = "Small";
+                break;
+            case "M":
+                size = "Medium";
+                break;
+            case "L":
+                size = "Large";
+                break;
+            default:
+                size = "One size fits all";
+                break;
+        }
+
+        Console.WriteLine($"Product: {size} {color} {type}");
+    }
+
+
+    public void FizzBuzz()
+    {
+        // Output values from 1 to 100, one number per line, inside the code block of an iteration statement.
+        // When the current value is divisible by 3, print the term Fizz next to the number.
+        // When the current value is divisible by 5, print the term Buzz next to the number.
+        // When the current value is divisible by both 3 and 5, print the term FizzBuzz next to the number.
+
+        for (int i = 1; i <= 100; i++)
+        {
+            if (i % 3 == 0 && i % 5 == 0)
+                System.Console.WriteLine($"{i} FizzBuzz");
+
+            else if (i % 3 == 0)
+                System.Console.WriteLine($"{i} Fizz");
+
+            else if (i % 5 == 0)
+                System.Console.WriteLine($"{i} Buzz");
+        }
+    }
+
+
+    public void DungeonsNDragons()
+    {
+        // You must use either the do-while statement or the while statement as an outer game loop.
+        // The hero and the monster start with 10 health points.
+        // All attacks are a value between 1 and 10.
+        // The hero attacks first.
+        // Print the amount of health the monster lost and their remaining health.
+        // If the monster's health is greater than 0, it can attack the hero.
+        // Print the amount of health the hero lost and their remaining health.
+        // Continue this sequence of attacking until either the monster's health or hero's health is zero or less.
+        // Print the winner.
+
+        Random dice2 = new();
+
+        int hero = 10, monster = 10;
+        int dmgPts = 0;
+
+        bool heroTurn = true;
+
+        do
+        {
+            dmgPts = dice2.Next(0, 11);
+
+            if (heroTurn == true)
+            {
+                monster = monster - dmgPts;
+                System.Console.WriteLine($"Hero hits monster for {dmgPts} points. Hero: {hero} | Monster: {monster}");
+                heroTurn = false;
+            }
+
+            else
+            {
+                hero = hero - dmgPts;
+                System.Console.WriteLine($"Monster hits hero for {dmgPts} points. Hero: {hero} | Monster: {monster}");
+                heroTurn = true;
+            }
+
+        } while ((hero > 0) && (monster > 0));
+
+        if (hero == 0)
+            System.Console.WriteLine("Monster wins.");
+        else
+            System.Console.WriteLine("Hero wins.");
+
+    }
+
+    public void ValidateInput()
+    {
+        // Your solution must include either a do-while or while iteration.
+
+        // Before the iteration block:
+        // Your solution must use a Console.WriteLine() statement to prompt the user for an integer value between 5 and 10.
+
+        // Inside the iteration block:
+        // Your solution must use a Console.ReadLine() statement to obtain input from the user.
+        // Your solution must ensure that the input is a valid representation of an integer.
+        // If the integer value isn't between 5 and 10, your code must use a Console.WriteLine() statement to prompt the user for an integer value between 5 and 10.
+        // Your solution must ensure that the integer value is between 5 and 10 before exiting the iteration.
+        // Below (after) the iteration code block: your solution must use a Console.WriteLine() statement to inform the user that their input value has been accepted.
+
+        int numericValue = 0;
+        bool validNumber = false;
+
+        string readResult;
+        bool validEntry = false;
+
+        Console.WriteLine("Enter a valid integer between 5 and 10:");
+        do
+        {
+            readResult = Console.ReadLine();
+            validNumber = int.TryParse(readResult, out numericValue);
+
+            if (readResult != null && validNumber != false)
+            {
+                if (numericValue >= 5 && numericValue <= 10)
+                {
+                    validEntry = true;
+                    Console.WriteLine($"Good job, your number is: {numericValue}.");
+
+                }
+                else
+                {
+                    Console.WriteLine("Your input is invalid, please try again.");
+                }
+            }
+        } while (validEntry == false);
+
+    }
+
+    public void ValidateString()
+    {
+        // Your solution must include either a do-while or while iteration.
+
+        // Before the iteration block: your solution must use a Console.WriteLine() statement to prompt the user for one of three role names: Administrator, Manager, or User.
+
+        // Inside the iteration block:
+        // Your solution must use a Console.ReadLine() statement to obtain input from the user.
+        // Your solution must ensure that the value entered matches one of the three role options.
+        // Your solution should use the Trim() method on the input value to ignore leading and trailing space characters.
+        // Your solution should use the ToLower() method on the input value to ignore case.
+        // If the value entered isn't a match for one of the role options, your code must use a Console.WriteLine() statement to prompt the user for a valid entry.
+        // Below (after) the iteration code block: Your solution must use a Console.WriteLine() statement to inform the user that their input value has been accepted.
+
+        string? userInput;
+        bool validInput = false;
+
+        System.Console.WriteLine("Enter role: Administrator, Manager, or User...");
+
+        do
+        {
+            userInput = Console.ReadLine();
+
+            if (userInput != null)
+            {
+                userInput = userInput.Trim();
+
+                if (userInput.ToLower() == "administrator")
+                {
+                    System.Console.WriteLine("You chose Administrator.");
+                    validInput = true;
+                }
+                else if (userInput.ToLower() == "manager")
+                {
+                    System.Console.WriteLine("You chose Manager.");
+                    validInput = true;
+                }
+                else if (userInput.ToLower() == "user")
+                {
+                    System.Console.WriteLine("You chose User.");
+                    validInput = true;
+                }
+                else
+                {
+                    System.Console.WriteLine("Try again...");
+                }
+            }
+        } while (validInput == false);
+
+    }
+
+    public void ArrayContents()
+    {
+        // Your solution must declare an integer variable named periodLocation that can be used to hold the location of the period character within a string.
+
+        // Your solution must include an outer foreach or for loop that can be used to process each string element in the array. The string variable that you'll process inside the loops should be named myString.
+        // In the outer loop, your solution must use the IndexOf() method of the String class to get the location of the first period character in the myString variable. The method call should be similar to: myString.IndexOf(".").If there's no period character in the string, a value of -1 will be returned.
+
+        // Your solution must include an inner do-while or while loop that can be used to process the myString variable.
+
+        // In the inner loop, your solution must extract and display (write to the console) each sentence that is contained in each of the strings that are processed.
+        // In the inner loop, your solution must not display the period character.
+        // In the inner loop, your solution must use the Remove(), Substring(), and TrimStart() methods to process the string information.
+
+        string[] myStrings = new string[2] { "I like pizza. I like roast chicken. I like salad", "I like all three of the menu choices" };
+
+        foreach (var item in myStrings)
+        {
+            item.Substring(0);
+        }
+
+    }
+
+}
