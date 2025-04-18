@@ -4,7 +4,8 @@ using System.Security.Cryptography;
 
 public class AnimalShelter
 {
-    public void StartAnimalShelter1 () {
+    public void StartAnimalShelter1()
+    {
         // the ourAnimals array will store the following: 
         string animalSpecies = "";
         string animalID = "";
@@ -173,7 +174,7 @@ public class AnimalShelter
                     break;
 
                 case "2":
-                    string anotherPet = "y";
+                    //string anotherPet = "y";
                     int petCount = 0;
 
                     for (int i = 0; i < maxPets; i++)
@@ -218,7 +219,7 @@ public class AnimalShelter
         while (menuSelection != "exit");
     }
 
-    public void StartAnimalShelter2 ()
+    public void StartAnimalShelter2()
     {
         // the ourAnimals array will store the following: 
         string animalSpecies = "";
@@ -578,14 +579,17 @@ public class AnimalShelter
                                 System.Console.WriteLine($"Enter a nickname for {ourAnimals[i, 0]}");
                                 readResult = Console.ReadLine();
 
-                                if (readResult == "")
+                                if (readResult != null)
                                 {
-                                    validEntry = false;
-                                }
-                                else
-                                {
-                                    animalNickname = readResult.ToLower();
-                                    validEntry = true;
+                                    if (readResult == "")
+                                    {
+                                        validEntry = false;
+                                    }
+                                    else
+                                    {
+                                        animalNickname = readResult.ToLower();
+                                        validEntry = true;
+                                    }
                                 }
 
                             } while (validEntry == false);
@@ -600,21 +604,23 @@ public class AnimalShelter
                             {
                                 System.Console.WriteLine($"Enter a personality description for {ourAnimals[i, 0]} (likes or dislikes, tricks, energy level)");
                                 readResult = Console.ReadLine();
-
-                                if (readResult == "")
+ 
+                                if (readResult != null)
                                 {
-                                    validEntry = false;
-                                }
-                                else
-                                {
-                                    animalPersonalityDescription = readResult.ToLower();
-                                    validEntry = true;
+                                    if (readResult == "")
+                                    {
+                                        validEntry = false;
+                                    }
+                                    else
+                                    {
+                                        animalPersonalityDescription = readResult.ToLower();
+                                        validEntry = true;
+                                    }
                                 }
 
                             } while (validEntry == false);
 
                             ourAnimals[i, 5] = "Personality: " + animalPersonalityDescription;
-
                         }
                     }
 
