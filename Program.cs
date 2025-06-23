@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 var consoleExercises = new ConsoleExercises();
 var animalShelter = new AnimalShelter();
 var variableExercises = new VariableExercises();
+var MethodExercises = new MethodExercises();
 
 //consoleExercises.ValidateInput();
 //consoleExercises.FizzBuzz();
@@ -14,7 +15,9 @@ var variableExercises = new VariableExercises();
 
 //variableExercises.CombineStringArray();
 //variableExercises.DividingValues();
-variableExercises.FormLetter();
+//variableExercises.FormLetter();
+
+MethodExercises.tellFortune();
 
 
 
