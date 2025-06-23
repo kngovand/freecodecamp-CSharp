@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 var consoleExercises = new ConsoleExercises();
 var animalShelter = new AnimalShelter();
 var variableExercises = new VariableExercises();
-var MethodExercises = new MethodExercises();
+var methodExercises = new MethodExercises();
 
 //consoleExercises.ValidateInput();
 //consoleExercises.FizzBuzz();
@@ -17,7 +17,24 @@ var MethodExercises = new MethodExercises();
 //variableExercises.DividingValues();
 //variableExercises.FormLetter();
 
-MethodExercises.tellFortune();
+//methodExercises.tellFortune();
+
+string[,] corporate =
+{
+            {"Robert", "Bavin"}, {"Simon", "Bright"},
+            {"Kim", "Sinclair"}, {"Aashrita", "Kamath"},
+            {"Sarah", "Delucchi"}, {"Sinan", "Ali"}
+        };
+
+string[,] external =
+{
+            {"Vinnie", "Ashton"}, {"Cody", "Dysart"},
+            {"Shay", "Lawrence"}, {"Daren", "Valdes"}
+        };
+
+methodExercises.displayEmails(corporate, "corporate");
+methodExercises.displayEmails(external, "external");
+
 
 
 

@@ -18,4 +18,40 @@ public class MethodExercises
         }
     }
 
+    public void displayEmails(string[,] emails, string domainType)
+    {
+        string domain = "";
+        string firstName;
+        string lastName;
+        string firstInitials;
+
+        if (domainType == "corporate")
+        {
+            domain = "contoso.com";
+        }
+
+        else if (domainType == "external")
+        {
+            domain = "hayworth.com";
+        }
+
+        else
+        {
+            System.Console.WriteLine("Incorrect domain type, exiting method.");
+            return;
+        }
+
+        System.Console.WriteLine($"{domainType} emails: ");
+
+        for (int i = 0; i < emails.GetLength(0); i++)
+        {
+            // display internal email addresses
+            firstName = emails[i, 0].ToLower();
+            lastName = emails[i, 1].ToLower();
+
+            firstInitials = firstName[0..2].ToLower();
+            System.Console.WriteLine($"{firstInitials}{lastName}@{domain}");
+        }
+    }
+
 }
