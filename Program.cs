@@ -19,21 +19,36 @@ var methodExercises = new MethodExercises();
 
 //methodExercises.tellFortune();
 
-string[,] corporate =
-{
-            {"Robert", "Bavin"}, {"Simon", "Bright"},
-            {"Kim", "Sinclair"}, {"Aashrita", "Kamath"},
-            {"Sarah", "Delucchi"}, {"Sinan", "Ali"}
-        };
+#region Display Emails
+// string[,] corporate =
+// {
+//             {"Robert", "Bavin"}, {"Simon", "Bright"},
+//             {"Kim", "Sinclair"}, {"Aashrita", "Kamath"},
+//             {"Sarah", "Delucchi"}, {"Sinan", "Ali"}
+//         };
 
-string[,] external =
-{
-            {"Vinnie", "Ashton"}, {"Cody", "Dysart"},
-            {"Shay", "Lawrence"}, {"Daren", "Valdes"}
-        };
+// string[,] external =
+// {
+//             {"Vinnie", "Ashton"}, {"Cody", "Dysart"},
+//             {"Shay", "Lawrence"}, {"Daren", "Valdes"}
+//         };
 
-methodExercises.displayEmails(corporate, "corporate");
-methodExercises.displayEmails(external, "external");
+// methodExercises.displayEmails(corporate, "corporate");
+// methodExercises.displayEmails(external, "external");
+#endregion
+
+#region Dice Game
+
+methodExercises = new MethodExercises();
+
+Console.WriteLine("Would you like to play? (Y/N)");
+
+if (methodExercises.ShouldPlay()) 
+{
+    methodExercises.PlayGame();
+}
+
+#endregion
 
 
 

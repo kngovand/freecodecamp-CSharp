@@ -54,4 +54,44 @@ public class MethodExercises
         }
     }
 
+    public bool ShouldPlay()
+    {
+        var input = Console.ReadLine();
+
+        if (input == "y" || input == "Y")
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public void PlayGame()
+    {
+        Random random = new Random();
+        var play = true;
+
+        while (play)
+        {
+            var target = random.Next(1, 6);
+            var roll = random.Next(1, 7);
+
+            Console.WriteLine($"Roll a number greater than {target} to win!");
+            Console.WriteLine($"You rolled a {roll}");
+            Console.WriteLine(WinOrLose(target, roll));
+            Console.WriteLine("\nPlay again? (Y/N)");
+
+            play = ShouldPlay();
+        }
+    }
+
+    public string WinOrLose(int target, int roll)
+    {
+        var gameResult = (target < roll) ? "You win." : "You lose.";
+
+        return gameResult;
+    }
+
 }
