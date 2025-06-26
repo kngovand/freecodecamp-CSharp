@@ -39,18 +39,16 @@ var methodExercises = new MethodExercises();
 
 #region Dice Game
 
-methodExercises = new MethodExercises();
+    methodExercises = new MethodExercises();
 
-Console.WriteLine("Would you like to play? (Y/N)");
+    Console.WriteLine("Would you like to play? (Y/N)");
 
-if (methodExercises.ShouldPlay()) 
-{
-    methodExercises.PlayGame();
-}
+    if (methodExercises.ShouldPlay())
+    {
+        methodExercises.PlayGame();
+    }
 
 #endregion
-
-
 
 
 
