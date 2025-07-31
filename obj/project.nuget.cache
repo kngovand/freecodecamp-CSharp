@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "ap6/uDq9BUcqIOm5jepTDSBO3Veeyf98cyigRM6vh5/mRRz9z1dQT6jqPM9cQZxpaKtugo8xDpskym6DHFk+Iw==",
+  "dgSpecHash": "F+bZYTYM3X0=",
   "success": true,
   "projectFilePath": "/Users/kevinvanduc/Code Projects/CsharpProjects/TestProject/TestProject.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/Users/kevinvanduc/.nuget/packages/microsoft.netcore.app.ref/8.0.17/microsoft.netcore.app.ref.8.0.17.nupkg.sha512",
+    "/Users/kevinvanduc/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.17/microsoft.aspnetcore.app.ref.8.0.17.nupkg.sha512",
+    "/Users/kevinvanduc/.nuget/packages/microsoft.netcore.app.host.osx-x64/8.0.17/microsoft.netcore.app.host.osx-x64.8.0.17.nupkg.sha512"
+  ],
   "logs": []
 }
